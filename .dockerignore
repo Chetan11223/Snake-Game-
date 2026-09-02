@@ -1,0 +1,7 @@
+.git
+.gitignore
+.kiro
+README.md
+*.md
+.env*
+node_modules

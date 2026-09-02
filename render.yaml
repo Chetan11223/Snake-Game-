@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: snakegame
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /
+    autoDeploy: true
+    envVars: []
