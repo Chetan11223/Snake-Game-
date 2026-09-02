@@ -1,0 +1,43 @@
+server {
+    # Render injects $PORT at runtime; fallback to 80 locally
+    listen       ${PORT};
+    server_name  _;
+
+    root   /usr/share/nginx/html;
+    index  index.html;
+
+    # Serve all files; fallback to index.html for SPA-style routing
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Long-cache for static assets (CSS, JS, audio, images, fonts)
+    location ~* \.(css|js|mp3|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        access_log off;
+    }
+
+    # Security headers
+    add_header X-Frame-Options        "SAMEORIGIN"   always;
+    add_header X-Content-Type-Options "nosniff"      always;
+    add_header X-XSS-Protection       "1; mode=block" always;
+    add_header Referrer-Policy        "strict-origin-when-cross-origin" always;
+
+    # Gzip compression
+    gzip            on;
+    gzip_vary       on;
+    gzip_proxied    any;
+    gzip_comp_level 6;
+    gzip_types
+        text/plain
+        text/css
+        text/javascript
+        application/javascript
+        application/json
+        image/svg+xml;
+    gzip_min_length 1024;
+
+    # Custom 404 — send back the game (single page)
+    error_page 404 /index.html;
+}

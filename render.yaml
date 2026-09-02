@@ -1,9 +1,9 @@
 services:
   - type: web
     name: snakegame
-    env: docker
+    runtime: docker
     dockerfilePath: ./Dockerfile
     plan: free
     healthCheckPath: /
     autoDeploy: true
-    envVars: []
+    # Render automatically injects PORT — no need to set it manually
